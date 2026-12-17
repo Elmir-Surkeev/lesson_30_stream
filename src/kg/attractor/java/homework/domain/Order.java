@@ -57,7 +57,9 @@ public class Order {
     //----------------------------------------------------------------------
 
     public void calculateTotal() {
-        this.total = items.stream().mapToDouble(Item::getPrice).sum();
+        this.total = items.stream()
+                .mapToDouble(item -> item.getPrice() * item.getAmount())
+                .sum();
         System.out.println("Total price: " + this.total);
     }
 
